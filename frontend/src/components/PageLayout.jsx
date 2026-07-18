@@ -1,0 +1,1 @@
+import Navbar from './Navbar';import Footer from './Footer';export default function PageLayout({children,footer=true}){return <><Navbar/><main className="page-shell">{children}</main>{footer&&<Footer/>}</>}

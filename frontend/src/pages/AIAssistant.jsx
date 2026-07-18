@@ -1,0 +1,1 @@
+import SymptomChecker from "./SymptomChecker";export default SymptomChecker;
