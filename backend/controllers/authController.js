@@ -80,6 +80,7 @@ exports.signup = async (req,res)=>{
 exports.login = async (req,res)=>{
   try{
     const {email,password}=req.body;
+    console.log("Login email received:", email);
     const user=await User.findOne({email: String(email||'').toLowerCase()});
     if(!user) return res.status(400).json({message:'Invalid credentials'});
     const isMatch=await bcrypt.compare(password,user.password);
@@ -109,6 +110,7 @@ exports.resetPassword = async (req,res)=>{
   try{
     const {token,password}=req.body;
     const user = await User.findOne({resetToken:token, resetTokenExpiry:{$gt:Date.now()}});
+    console.log("User found:", user ? user.email : "No user");
     if(!user) return res.status(400).json({message:'Invalid or expired reset link'});
     user.password = await bcrypt.hash(password,10);
     user.resetToken = undefined;
